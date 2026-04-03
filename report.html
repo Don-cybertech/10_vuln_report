@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <title>Vulnerability Assessment Report</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',monospace;background:#0d1117;color:#c9d1d9;padding:0}
+    a{color:#58a6ff;text-decoration:none}
+
+    /* Cover */
+    .cover{background:linear-gradient(135deg,#161b22 0%,#0d1117 100%);
+            padding:4rem 3rem;border-bottom:1px solid #30363d;margin-bottom:2rem}
+    .cover h1{color:#58a6ff;font-size:2rem;margin-bottom:.5rem}
+    .cover .subtitle{color:#8b949e;font-size:1rem;margin-bottom:2rem}
+    .cover-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+                 gap:1rem;margin-top:1.5rem}
+    .cover-meta div{background:#161b22;border:1px solid #30363d;
+                     border-radius:8px;padding:.8rem 1rem}
+    .cover-meta span{color:#8b949e;font-size:.75em;display:block}
+    .cover-meta strong{color:#c9d1d9;font-size:.95em}
+
+    /* Sections */
+    .section{padding:2rem 3rem;border-bottom:1px solid #21262d}
+    .section h2{color:#58a6ff;margin-bottom:1.2rem;font-size:1.2rem}
+
+    /* Summary grid */
+    .summary-grid{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+    .sum-card{border:1px solid;border-radius:8px;padding:.6rem 1.2rem;
+               display:flex;flex-direction:column;align-items:center;min-width:90px}
+    .sum-card span{font-size:.7em}
+    .sum-card strong{font-size:1.6em}
+
+    /* Tables */
+    table{width:100%;border-collapse:collapse;font-size:.85em;margin-top:.5rem}
+    th{background:#161b22;color:#58a6ff;padding:.6rem .8rem;text-align:left}
+    td{padding:.5rem .8rem;border-bottom:1px solid #21262d;vertical-align:top}
+    tr:hover{background:#161b22}
+    .matrix td{padding:.8rem;font-size:1.1em}
+
+    /* Finding cards */
+    .finding-card{margin:1.5rem 3rem;border:1px solid #30363d;
+                   border-radius:8px;overflow:hidden}
+    .finding-header{padding:.8rem 1rem;display:flex;
+                     align-items:center;gap:1rem;flex-wrap:wrap}
+    .finding-id{font-weight:bold;font-size:.9em;min-width:70px}
+    .finding-title{flex:1;font-weight:bold;color:#c9d1d9}
+    .finding-badge{padding:.2rem .8rem;border-radius:4px;
+                    color:#fff;font-size:.75em;font-weight:bold}
+    .finding-body{padding:1rem}
+    .finding-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+                   gap:.8rem;margin-bottom:1rem;background:#161b22;
+                   border-radius:6px;padding:.8rem}
+    .label{color:#8b949e;font-size:.75em;display:block;margin-bottom:.2rem}
+    .finding-section{margin-bottom:1rem}
+    .finding-section h4{color:#8b949e;font-size:.8em;
+                         text-transform:uppercase;margin-bottom:.4rem}
+    .finding-section p{font-size:.88em;line-height:1.6}
+    .finding-section code{background:#161b22;color:#f0883e;padding:.3rem .6rem;
+                           border-radius:4px;font-size:.85em;
+                           display:inline-block;word-break:break-all}
+    .remediation{background:rgba(46,204,113,0.05);
+                  border:1px solid rgba(46,204,113,0.2);
+                  border-radius:6px;padding:.8rem}
+    .remediation h4{color:#2ecc71}
+
+    /* Footer */
+    .footer{padding:1.5rem 3rem;color:#8b949e;font-size:.8em;
+             border-top:1px solid #21262d;margin-top:1rem}
+  </style>
+</head>
+<body>
+
+  <div class='cover'>
+    <h1>Vulnerability Assessment Report</h1>
+    <div class='subtitle'>Penetration Testing & Security Assessment</div>
+    <div class='cover-meta'>
+      <div><span>Client / Target</span>
+        <strong>demo.testfire.net</strong></div>
+      <div><span>Assessment Type</span>
+        <strong>Web Application & Network</strong></div>
+      <div><span>Assessor</span>
+        <strong>Egwu Donatus Achema</strong></div>
+      <div><span>Start Date</span>
+        <strong>2026-04-03</strong></div>
+      <div><span>End Date</span>
+        <strong>2026-04-03</strong></div>
+      <div><span>Report Date</span>
+        <strong>2026-04-03 05:30</strong></div>
+      <div><span>Overall Risk</span>
+        <strong style='color:#8e44ad'>CRITICAL</strong></div>
+      <div><span>Total Findings</span>
+        <strong>8</strong></div>
+    </div>
+  </div>
+
+  
+        <section class='section'>
+          <h2>1. Executive Summary</h2>
+          <p>
+            A security assessment was conducted against <strong>demo.testfire.net</strong>
+            between <strong>2026-04-03</strong> and <strong>2026-04-03</strong>
+            by <strong>Egwu Donatus Achema</strong>.
+          </p>
+          <p style='margin-top:.8rem'>
+            The assessment identified <strong>8</strong> vulnerability/vulnerabilities across
+            <strong>8</strong> target(s).
+            The overall risk rating is <strong style='color:#8e44ad'>CRITICAL</strong>
+            with an average CVSS score of <strong>6.7</strong>.
+            Immediate remediation is recommended for all CRITICAL and HIGH severity findings.
+          </p>
+          <div class='summary-grid'>
+            <div class='sum-card' style='border-color:#8e44ad'>
+              <span style='color:#8e44ad'>CRITICAL</span><strong>1</strong>
+            </div>
+            <div class='sum-card' style='border-color:#e74c3c'>
+              <span style='color:#e74c3c'>HIGH</span><strong>3</strong>
+            </div>
+            <div class='sum-card' style='border-color:#e67e22'>
+              <span style='color:#e67e22'>MEDIUM</span><strong>3</strong>
+            </div>
+            <div class='sum-card' style='border-color:#2ecc71'>
+              <span style='color:#2ecc71'>LOW</span><strong>1</strong>
+            </div>
+            <div class='sum-card' style='border-color:#58a6ff'>
+              <span style='color:#58a6ff'>TOTAL</span><strong>8</strong>
+            </div>
+            <div class='sum-card' style='border-color:#f39c12'>
+              <span style='color:#f39c12'>AVG CVSS</span><strong>6.7</strong>
+            </div>
+          </div>
+        </section>
+  
+        <section class='section'>
+          <h2>2. Risk Matrix</h2>
+          <table class='matrix'>
+            <thead>
+              <tr>
+                <th>Impact \ Likelihood</th>
+                <th>High</th><th>Medium</th><th>Low</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>CRITICAL</strong></td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td></tr><tr><td><strong>HIGH</strong></td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td></tr><tr><td><strong>MEDIUM</strong></td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td></tr><tr><td><strong>LOW</strong></td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#8e44ad22;color:#8e44ad;text-align:center'>●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e74c3c22;color:#e74c3c;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#e67e2222;color:#e67e22;text-align:center'>●●●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td><td style='background:#2ecc7122;color:#2ecc71;text-align:center'>●</td></tr>
+            </tbody>
+          </table>
+        </section>
+  
+        <section class='section'>
+          <h2>3. Findings Overview</h2>
+          <table>
+            <thead><tr>
+              <th>ID</th><th>Title</th><th>Severity</th><th>CVSS</th><th>Target</th>
+            </tr></thead>
+            <tbody><tr><td><a href='#VUL-001' style='color:#58a6ff'>VUL-001</a></td><td>SQL Injection in Login Form</td><td style='color:#8e44ad;font-weight:bold'>CRITICAL</td><td>9.8</td><td style='word-break:break-all;font-size:.8em'>https://demo.testfire.net/login.jsp</td></tr>
+<tr><td><a href='#VUL-003' style='color:#58a6ff'>VUL-003</a></td><td>SSH Brute Force — Weak Credentials</td><td style='color:#e74c3c;font-weight:bold'>HIGH</td><td>8.1</td><td style='word-break:break-all;font-size:.8em'>192.168.1.105:22</td></tr>
+<tr><td><a href='#VUL-004' style='color:#58a6ff'>VUL-004</a></td><td>Directory Traversal in File Parameter</td><td style='color:#e74c3c;font-weight:bold'>HIGH</td><td>7.5</td><td style='word-break:break-all;font-size:.8em'>https://demo.testfire.net/download.jsp</td></tr>
+<tr><td><a href='#VUL-002' style='color:#58a6ff'>VUL-002</a></td><td>Reflected Cross-Site Scripting (XSS)</td><td style='color:#e74c3c;font-weight:bold'>HIGH</td><td>7.4</td><td style='word-break:break-all;font-size:.8em'>https://demo.testfire.net/search.jsp</td></tr>
+<tr><td><a href='#VUL-006' style='color:#58a6ff'>VUL-006</a></td><td>Open Redirect via Return Parameter</td><td style='color:#e67e22;font-weight:bold'>MEDIUM</td><td>6.1</td><td style='word-break:break-all;font-size:.8em'>https://demo.testfire.net/login.jsp?redirect=https://evil.com</td></tr>
+<tr><td><a href='#VUL-005' style='color:#58a6ff'>VUL-005</a></td><td>Missing HTTPS on Admin Panel</td><td style='color:#e67e22;font-weight:bold'>MEDIUM</td><td>5.9</td><td style='word-break:break-all;font-size:.8em'>http://demo.testfire.net/admin</td></tr>
+<tr><td><a href='#VUL-007' style='color:#58a6ff'>VUL-007</a></td><td>Outdated Apache Web Server</td><td style='color:#e67e22;font-weight:bold'>MEDIUM</td><td>5.3</td><td style='word-break:break-all;font-size:.8em'>http://scanme.nmap.org:80</td></tr>
+<tr><td><a href='#VUL-008' style='color:#58a6ff'>VUL-008</a></td><td>SMTP Port Open to Internet</td><td style='color:#2ecc71;font-weight:bold'>LOW</td><td>3.1</td><td style='word-break:break-all;font-size:.8em'>scanme.nmap.org:587</td></tr>
+</tbody>
+          </table>
+        </section>
+  <section class='section'><h2>4. Technical Findings</h2>
+            <div class='finding-card' id='VUL-001' style='border-left:4px solid #8e44ad'>
+              <div class='finding-header' style='background:rgba(142,68,173,0.15)'>
+                <span class='finding-id' style='color:#8e44ad'>VUL-001</span>
+                <span class='finding-title'>SQL Injection in Login Form</span>
+                <span class='finding-badge' style='background:#8e44ad'>CRITICAL</span>
+              </div>
+              <div class='finding-body'>
+                <div class='finding-meta'>
+                  <div><span class='label'>CVSS Score</span>
+                    <span style='color:#8e44ad;font-weight:bold;font-size:1.2em'>9.8</span>
+                  </div>
+                  <div><span class='label'>Type</span>SQL Injection</div>
+                  <div><span class='label'>Target</span>
+                    <span style='word-break:break-all'>https://demo.testfire.net/login.jsp</span>
+                  </div>
+                  <div><span class='label'>Parameter</span>uid</div>
+                </div>
+                <div class='finding-section'>
+                  <h4>Description</h4>
+                  <p>The login form is vulnerable to SQL injection. An attacker can bypass authentication and extract the entire database by injecting malicious SQL into the username field.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Payload / Proof of Concept</h4>
+                  <code>' OR 1=1--</code>
+                </div>
+                <div class='finding-section'>
+                  <h4>Evidence</h4>
+                  <p>Payload ' OR 1=1-- returned a successful login response, confirming unsanitized SQL query execution.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Impact</h4>
+                  <p>Complete authentication bypass, full database access, potential data exfiltration and destruction.</p>
+                </div>
+                <div class='finding-section remediation'>
+                  <h4>Remediation</h4>
+                  <p>Use parameterised queries or prepared statements. Implement input validation and a Web Application Firewall (WAF).</p>
+                </div>
+              </div>
+            </div>
+            <div class='finding-card' id='VUL-003' style='border-left:4px solid #e74c3c'>
+              <div class='finding-header' style='background:rgba(231,76,60,0.15)'>
+                <span class='finding-id' style='color:#e74c3c'>VUL-003</span>
+                <span class='finding-title'>SSH Brute Force — Weak Credentials</span>
+                <span class='finding-badge' style='background:#e74c3c'>HIGH</span>
+              </div>
+              <div class='finding-body'>
+                <div class='finding-meta'>
+                  <div><span class='label'>CVSS Score</span>
+                    <span style='color:#e74c3c;font-weight:bold;font-size:1.2em'>8.1</span>
+                  </div>
+                  <div><span class='label'>Type</span>Weak Credentials</div>
+                  <div><span class='label'>Target</span>
+                    <span style='word-break:break-all'>192.168.1.105:22</span>
+                  </div>
+                  <div><span class='label'>Parameter</span>SSH Authentication</div>
+                </div>
+                <div class='finding-section'>
+                  <h4>Description</h4>
+                  <p>The SSH service on port 22 does not implement account lockout after repeated failed login attempts, allowing brute force attacks.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Payload / Proof of Concept</h4>
+                  <code>root:password</code>
+                </div>
+                <div class='finding-section'>
+                  <h4>Evidence</h4>
+                  <p>10 consecutive failed login attempts from 192.168.1.105 were detected within 60 seconds with no lockout response.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Impact</h4>
+                  <p>Unauthorized remote access, privilege escalation, full system compromise.</p>
+                </div>
+                <div class='finding-section remediation'>
+                  <h4>Remediation</h4>
+                  <p>Enforce minimum password complexity. Implement account lockout policies. Deploy a password manager policy.</p>
+                </div>
+              </div>
+            </div>
+            <div class='finding-card' id='VUL-004' style='border-left:4px solid #e74c3c'>
+              <div class='finding-header' style='background:rgba(231,76,60,0.15)'>
+                <span class='finding-id' style='color:#e74c3c'>VUL-004</span>
+                <span class='finding-title'>Directory Traversal in File Parameter</span>
+                <span class='finding-badge' style='background:#e74c3c'>HIGH</span>
+              </div>
+              <div class='finding-body'>
+                <div class='finding-meta'>
+                  <div><span class='label'>CVSS Score</span>
+                    <span style='color:#e74c3c;font-weight:bold;font-size:1.2em'>7.5</span>
+                  </div>
+                  <div><span class='label'>Type</span>Directory Traversal</div>
+                  <div><span class='label'>Target</span>
+                    <span style='word-break:break-all'>https://demo.testfire.net/download.jsp</span>
+                  </div>
+                  <div><span class='label'>Parameter</span>file</div>
+                </div>
+                <div class='finding-section'>
+                  <h4>Description</h4>
+                  <p>The file download parameter does not validate or sanitize the file path, allowing an attacker to read arbitrary files from the server filesystem.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Payload / Proof of Concept</h4>
+                  <code>../../etc/passwd</code>
+                </div>
+                <div class='finding-section'>
+                  <h4>Evidence</h4>
+                  <p>Payload ../../etc/passwd returned the contents of the system password file.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Impact</h4>
+                  <p>Disclosure of sensitive system files, potential credential exposure.</p>
+                </div>
+                <div class='finding-section remediation'>
+                  <h4>Remediation</h4>
+                  <p>Validate and sanitize file path inputs. Use chroot jails or containerization to restrict file access.</p>
+                </div>
+              </div>
+            </div>
+            <div class='finding-card' id='VUL-002' style='border-left:4px solid #e74c3c'>
+              <div class='finding-header' style='background:rgba(231,76,60,0.15)'>
+                <span class='finding-id' style='color:#e74c3c'>VUL-002</span>
+                <span class='finding-title'>Reflected Cross-Site Scripting (XSS)</span>
+                <span class='finding-badge' style='background:#e74c3c'>HIGH</span>
+              </div>
+              <div class='finding-body'>
+                <div class='finding-meta'>
+                  <div><span class='label'>CVSS Score</span>
+                    <span style='color:#e74c3c;font-weight:bold;font-size:1.2em'>7.4</span>
+                  </div>
+                  <div><span class='label'>Type</span>Cross-Site Scripting</div>
+                  <div><span class='label'>Target</span>
+                    <span style='word-break:break-all'>https://demo.testfire.net/search.jsp</span>
+                  </div>
+                  <div><span class='label'>Parameter</span>query</div>
+                </div>
+                <div class='finding-section'>
+                  <h4>Description</h4>
+                  <p>The search parameter reflects user input directly into the HTML response without sanitization, allowing injection of arbitrary JavaScript.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Payload / Proof of Concept</h4>
+                  <code><script>alert('XSS')</script></code>
+                </div>
+                <div class='finding-section'>
+                  <h4>Evidence</h4>
+                  <p>Payload <script>alert('XSS')</script> was reflected in the response and executed in the browser.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Impact</h4>
+                  <p>Session hijacking, credential theft, defacement, and phishing attacks against users.</p>
+                </div>
+                <div class='finding-section remediation'>
+                  <h4>Remediation</h4>
+                  <p>Encode all user-supplied output. Implement Content Security Policy (CSP) headers. Use modern frameworks that auto-escape output.</p>
+                </div>
+              </div>
+            </div>
+            <div class='finding-card' id='VUL-006' style='border-left:4px solid #e67e22'>
+              <div class='finding-header' style='background:rgba(230,126,34,0.15)'>
+                <span class='finding-id' style='color:#e67e22'>VUL-006</span>
+                <span class='finding-title'>Open Redirect via Return Parameter</span>
+                <span class='finding-badge' style='background:#e67e22'>MEDIUM</span>
+              </div>
+              <div class='finding-body'>
+                <div class='finding-meta'>
+                  <div><span class='label'>CVSS Score</span>
+                    <span style='color:#e67e22;font-weight:bold;font-size:1.2em'>6.1</span>
+                  </div>
+                  <div><span class='label'>Type</span>Open Redirect</div>
+                  <div><span class='label'>Target</span>
+                    <span style='word-break:break-all'>https://demo.testfire.net/login.jsp?redirect=https://evil.com</span>
+                  </div>
+                  <div><span class='label'>Parameter</span>redirect</div>
+                </div>
+                <div class='finding-section'>
+                  <h4>Description</h4>
+                  <p>The redirect parameter accepts arbitrary external URLs without validation, enabling phishing attacks using the legitimate domain.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Payload / Proof of Concept</h4>
+                  <code>https://evil.com</code>
+                </div>
+                <div class='finding-section'>
+                  <h4>Evidence</h4>
+                  <p>After login, user was redirected to https://evil.com as specified in the redirect parameter.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Impact</h4>
+                  <p>Phishing attacks, credential harvesting using trusted domain reputation.</p>
+                </div>
+                <div class='finding-section remediation'>
+                  <h4>Remediation</h4>
+                  <p>Validate and whitelist redirect URLs server-side. Avoid user-controlled redirect parameters.</p>
+                </div>
+              </div>
+            </div>
+            <div class='finding-card' id='VUL-005' style='border-left:4px solid #e67e22'>
+              <div class='finding-header' style='background:rgba(230,126,34,0.15)'>
+                <span class='finding-id' style='color:#e67e22'>VUL-005</span>
+                <span class='finding-title'>Missing HTTPS on Admin Panel</span>
+                <span class='finding-badge' style='background:#e67e22'>MEDIUM</span>
+              </div>
+              <div class='finding-body'>
+                <div class='finding-meta'>
+                  <div><span class='label'>CVSS Score</span>
+                    <span style='color:#e67e22;font-weight:bold;font-size:1.2em'>5.9</span>
+                  </div>
+                  <div><span class='label'>Type</span>Missing HTTPS</div>
+                  <div><span class='label'>Target</span>
+                    <span style='word-break:break-all'>http://demo.testfire.net/admin</span>
+                  </div>
+                  <div><span class='label'>Parameter</span>Transport Layer</div>
+                </div>
+                <div class='finding-section'>
+                  <h4>Description</h4>
+                  <p>The administrative panel is accessible over unencrypted HTTP, exposing credentials and session tokens to network interception.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Payload / Proof of Concept</h4>
+                  <code>N/A</code>
+                </div>
+                <div class='finding-section'>
+                  <h4>Evidence</h4>
+                  <p>Admin login page loads over HTTP. Credentials transmitted in cleartext captured via network analysis.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Impact</h4>
+                  <p>Credential interception via man-in-the-middle attacks.</p>
+                </div>
+                <div class='finding-section remediation'>
+                  <h4>Remediation</h4>
+                  <p>Obtain and install a valid TLS certificate. Redirect all HTTP traffic to HTTPS. Implement HSTS headers.</p>
+                </div>
+              </div>
+            </div>
+            <div class='finding-card' id='VUL-007' style='border-left:4px solid #e67e22'>
+              <div class='finding-header' style='background:rgba(230,126,34,0.15)'>
+                <span class='finding-id' style='color:#e67e22'>VUL-007</span>
+                <span class='finding-title'>Outdated Apache Web Server</span>
+                <span class='finding-badge' style='background:#e67e22'>MEDIUM</span>
+              </div>
+              <div class='finding-body'>
+                <div class='finding-meta'>
+                  <div><span class='label'>CVSS Score</span>
+                    <span style='color:#e67e22;font-weight:bold;font-size:1.2em'>5.3</span>
+                  </div>
+                  <div><span class='label'>Type</span>Outdated Software</div>
+                  <div><span class='label'>Target</span>
+                    <span style='word-break:break-all'>http://scanme.nmap.org:80</span>
+                  </div>
+                  <div><span class='label'>Parameter</span>Server Header</div>
+                </div>
+                <div class='finding-section'>
+                  <h4>Description</h4>
+                  <p>The web server is running Apache 2.4.7 (Ubuntu), which is end-of-life and contains multiple known CVEs including remote code execution vulnerabilities.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Payload / Proof of Concept</h4>
+                  <code>N/A</code>
+                </div>
+                <div class='finding-section'>
+                  <h4>Evidence</h4>
+                  <p>Server: Apache/2.4.7 (Ubuntu) returned in HTTP response header.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Impact</h4>
+                  <p>Exploitation of known CVEs, potential remote code execution.</p>
+                </div>
+                <div class='finding-section remediation'>
+                  <h4>Remediation</h4>
+                  <p>Establish a patch management process. Subscribe to vendor security advisories. Use automated vulnerability scanning.</p>
+                </div>
+              </div>
+            </div>
+            <div class='finding-card' id='VUL-008' style='border-left:4px solid #2ecc71'>
+              <div class='finding-header' style='background:rgba(46,204,113,0.15)'>
+                <span class='finding-id' style='color:#2ecc71'>VUL-008</span>
+                <span class='finding-title'>SMTP Port Open to Internet</span>
+                <span class='finding-badge' style='background:#2ecc71'>LOW</span>
+              </div>
+              <div class='finding-body'>
+                <div class='finding-meta'>
+                  <div><span class='label'>CVSS Score</span>
+                    <span style='color:#2ecc71;font-weight:bold;font-size:1.2em'>3.1</span>
+                  </div>
+                  <div><span class='label'>Type</span>Open Port</div>
+                  <div><span class='label'>Target</span>
+                    <span style='word-break:break-all'>scanme.nmap.org:587</span>
+                  </div>
+                  <div><span class='label'>Parameter</span>Port 587</div>
+                </div>
+                <div class='finding-section'>
+                  <h4>Description</h4>
+                  <p>Port 587 (SMTP submission) is open and accessible from the internet without authentication checks, potentially enabling mail relay abuse.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Payload / Proof of Concept</h4>
+                  <code>N/A</code>
+                </div>
+                <div class='finding-section'>
+                  <h4>Evidence</h4>
+                  <p>Port 587 TCP OPEN detected during port scan with no banner authentication.</p>
+                </div>
+                <div class='finding-section'>
+                  <h4>Impact</h4>
+                  <p>Potential spam relay, information disclosure of mail server software.</p>
+                </div>
+                <div class='finding-section remediation'>
+                  <h4>Remediation</h4>
+                  <p>Close unnecessary ports. Implement firewall rules to restrict access. Document all open ports and their justification.</p>
+                </div>
+              </div>
+            </div></section>
+
+  <div class='section'>
+    <h2>5. Remediation Summary</h2>
+    <table>
+      <thead><tr>
+        <th>ID</th><th>Finding</th><th>Severity</th><th>Recommendation</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>VUL-001</td><td>SQL Injection in Login Form</td><td style='color:#8e44ad;font-weight:bold'>CRITICAL</td><td style='font-size:.85em'>Use parameterised queries or prepared statements. Implement input validation and a Web Application Firewall (WAF)....</td></tr><tr><td>VUL-003</td><td>SSH Brute Force — Weak Credentials</td><td style='color:#e74c3c;font-weight:bold'>HIGH</td><td style='font-size:.85em'>Enforce minimum password complexity. Implement account lockout policies. Deploy a password manager policy....</td></tr><tr><td>VUL-004</td><td>Directory Traversal in File Parameter</td><td style='color:#e74c3c;font-weight:bold'>HIGH</td><td style='font-size:.85em'>Validate and sanitize file path inputs. Use chroot jails or containerization to restrict file access....</td></tr><tr><td>VUL-002</td><td>Reflected Cross-Site Scripting (XSS)</td><td style='color:#e74c3c;font-weight:bold'>HIGH</td><td style='font-size:.85em'>Encode all user-supplied output. Implement Content Security Policy (CSP) headers. Use modern frameworks that auto-escape...</td></tr><tr><td>VUL-006</td><td>Open Redirect via Return Parameter</td><td style='color:#e67e22;font-weight:bold'>MEDIUM</td><td style='font-size:.85em'>Validate and whitelist redirect URLs server-side. Avoid user-controlled redirect parameters....</td></tr><tr><td>VUL-005</td><td>Missing HTTPS on Admin Panel</td><td style='color:#e67e22;font-weight:bold'>MEDIUM</td><td style='font-size:.85em'>Obtain and install a valid TLS certificate. Redirect all HTTP traffic to HTTPS. Implement HSTS headers....</td></tr><tr><td>VUL-007</td><td>Outdated Apache Web Server</td><td style='color:#e67e22;font-weight:bold'>MEDIUM</td><td style='font-size:.85em'>Establish a patch management process. Subscribe to vendor security advisories. Use automated vulnerability scanning....</td></tr><tr><td>VUL-008</td><td>SMTP Port Open to Internet</td><td style='color:#2ecc71;font-weight:bold'>LOW</td><td style='font-size:.85em'>Close unnecessary ports. Implement firewall rules to restrict access. Document all open ports and their justification....</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class='footer'>
+    Generated by Vulnerability Report Generator v1.0 |
+    Author: Egwu Donatus Achema |
+    2026-04-03 05:30
+  </div>
+
+</body>
+</html>
